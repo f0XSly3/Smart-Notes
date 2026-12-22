@@ -10,3 +10,7 @@ build/
 .vscode/
 .idea/
 notes_data.json
+Smart-Notes/
+installer/
+temp_build/
+*.spec
