@@ -11,6 +11,13 @@ from PyQt5.QtGui import QIcon
 
 FILE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notes_data.json")
 
+
+def get_resource_path(filename):
+    """Правильный путь к файлу иконки — работает и из exe, и из скрипта."""
+    if hasattr(sys, '_MEIPASS'):
+        return os.path.join(sys._MEIPASS, filename)
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)
+
 # Создаём файл с приветственной заметкой ТОЛЬКО если его ещё нет
 if not os.path.exists(FILE_PATH):
     notes = {
@@ -251,11 +258,11 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
 
     # Иконка для всего приложения
-    app.setWindowIcon(QIcon("Smart_Notes.png"))
+    app.setWindowIcon(QIcon(get_resource_path("Smart_Notes.png")))
 
     window = MainWindow()
     window.setWindowTitle("Умные заметки")
-    window.setWindowIcon(QIcon("Smart_Notes.png"))  # Иконка для окна
+    window.setWindowIcon(QIcon(get_resource_path("Smart_Notes.png")))  # Иконка для окна
 
     window.show()
 
